@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="fragments/layout :: layout">
+<body>
+<section>
+    <h1 th:text="${account.id} != null ? 'Edit account' : 'Create account'"></h1>
+    <form th:action="${account.id} != null ? @{'/accounts/' + ${account.id}} : @{/accounts}" method="post" th:object="${account}">
+        <div>
+            <label for="accountNumber">Account number</label>
+            <input id="accountNumber" type="text" th:field="*{accountNumber}" required>
+            <div class="error" th:if="${#fields.hasErrors('accountNumber')}" th:errors="*{accountNumber}"></div>
+        </div>
+        <div>
+            <label for="customerId">Customer</label>
+            <select id="customerId" th:field="*{customerId}" required>
+                <option th:each="customer : ${customers}" th:value="${customer.id}"
+                        th:text="${customer.firstName + ' ' + customer.lastName}"></option>
+            </select>
+        </div>
+        <div>
+            <label for="balance">Balance</label>
+            <input id="balance" type="number" step="0.01" th:field="*{balance}" required>
+            <div class="error" th:if="${#fields.hasErrors('balance')}" th:errors="*{balance}"></div>
+        </div>
+        <div>
+            <label for="type">Type</label>
+            <input id="type" type="text" th:field="*{type}" required>
+            <div class="error" th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></div>
+        </div>
+        <button type="submit">Save</button>
+        <a class="button secondary" th:href="@{/accounts}">Cancel</a>
+    </form>
+</section>
+</body>
+</html>

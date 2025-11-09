@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="fragments/layout :: layout">
+<body>
+<section>
+    <h1>Audit Logs</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>Timestamp</th>
+            <th>Action</th>
+            <th>Entity</th>
+            <th>Entity ID</th>
+            <th>User</th>
+            <th>Request</th>
+            <th>Before</th>
+            <th>After</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="log : ${logs}">
+            <td th:text="${#temporals.format(log.eventTime, 'yyyy-MM-dd HH:mm:ss')}"></td>
+            <td th:text="${log.action}"></td>
+            <td th:text="${log.entityName}"></td>
+            <td th:text="${log.entityId}"></td>
+            <td th:text="${log.username}"></td>
+            <td th:text="${log.requestId}"></td>
+            <td><pre th:text="${log.beforeState}"></pre></td>
+            <td><pre th:text="${log.afterState}"></pre></td>
+        </tr>
+        </tbody>
+    </table>
+    <div class="pagination">
+        <a th:if="${page.hasPrevious()}" th:href="@{|/audit-logs?page=${page.number-1}&size=${page.size}|}">Previous</a>
+        <span>Page <span th:text="${page.number + 1}"></span> of <span th:text="${page.totalPages}"></span></span>
+        <a th:if="${page.hasNext()}" th:href="@{|/audit-logs?page=${page.number+1}&size=${page.size}|}">Next</a>
+    </div>
+</section>
+</body>
+</html>

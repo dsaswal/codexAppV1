@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title} ?: 'codexAppV1'"></title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+<header>
+    <nav>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/customers}">Customers</a>
+        <a th:href="@{/accounts}">Accounts</a>
+        <a th:href="@{/users}">Users</a>
+        <a th:href="@{/roles}">Roles</a>
+        <a th:href="@{/audit-logs}">Audit Logs</a>
+        <a th:href="@{/swagger}">Swagger</a>
+        <a th:href="@{/logout}">Logout</a>
+    </nav>
+</header>
+<main>
+    <section th:insert="~{::body}"></section>
+</main>
+<footer>
+    <p>codexAppV1 &copy; <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}"></span></p>
+</footer>
+</body>
+</html>
