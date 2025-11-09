@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="fragments/layout :: layout">
+<body>
+<section>
+    <h1>Roles & Profiles</h1>
+    <div class="grid">
+        <article>
+            <h2>Create role</h2>
+            <form th:action="@{/roles}" method="post" th:object="${roleForm}">
+                <label>Name</label>
+                <input type="text" th:field="*{name}" required>
+                <label>Description</label>
+                <input type="text" th:field="*{description}">
+                <label>Permissions</label>
+                <select multiple th:field="*{permissionIds}">
+                    <option th:each="permission : ${permissions}" th:value="${permission.id}" th:text="${permission.code}"></option>
+                </select>
+                <label>Inherited roles</label>
+                <select multiple th:field="*{inheritedRoleIds}">
+                    <option th:each="role : ${allRoles}" th:value="${role.id}" th:text="${role.name}"></option>
+                </select>
+                <button type="submit">Save role</button>
+            </form>
+        </article>
+        <article>
+            <h2>Create profile</h2>
+            <form th:action="@{/role-profiles}" method="post" th:object="${profileForm}">
+                <label>Name</label>
+                <input type="text" th:field="*{name}" required>
+                <label>Description</label>
+                <input type="text" th:field="*{description}">
+                <label>Permissions</label>
+                <select multiple th:field="*{permissionIds}">
+                    <option th:each="permission : ${permissions}" th:value="${permission.id}" th:text="${permission.code}"></option>
+                </select>
+                <label>Roles</label>
+                <select multiple th:field="*{roleIds}">
+                    <option th:each="role : ${allRoles}" th:value="${role.id}" th:text="${role.name}"></option>
+                </select>
+                <label>Child profiles</label>
+                <select multiple th:field="*{childProfileIds}">
+                    <option th:each="profile : ${allProfiles}" th:value="${profile.id}" th:text="${profile.name}"></option>
+                </select>
+                <button type="submit">Save profile</button>
+            </form>
+        </article>
+    </div>
+    <h2>Existing roles</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Permissions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="role : ${roles}">
+            <td th:text="${role.name}"></td>
+            <td th:text="${role.description}"></td>
+            <td>
+                <span th:each="permission : ${role.permissions}" th:text="${permission.code + ' '}"></span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>Existing profiles</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Permissions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="profile : ${profiles}">
+            <td th:text="${profile.name}"></td>
+            <td th:text="${profile.description}"></td>
+            <td>
+                <span th:each="permission : ${profile.permissions}" th:text="${permission.code + ' '}"></span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>

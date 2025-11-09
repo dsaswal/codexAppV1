@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="fragments/layout :: layout">
+<body>
+<section>
+    <h1>Customers</h1>
+    <a class="button" th:href="@{/customers/new}">New customer</a>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="customer : ${customers}">
+            <td th:text="${customer.id}"></td>
+            <td th:text="${customer.firstName + ' ' + customer.lastName}"></td>
+            <td th:text="${customer.email}"></td>
+            <td th:text="${customer.status}"></td>
+            <td>
+                <a th:href="@{'/customers/' + ${customer.id} + '/edit'}">Edit</a>
+                <form th:action="@{'/customers/' + ${customer.id} + '/delete'}" method="post" style="display:inline;">
+                    <button type="submit" class="secondary">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <div class="pagination">
+        <a th:if="${page.hasPrevious()}" th:href="@{|/customers?page=${page.number-1}&size=${page.size}|}">Previous</a>
+        <span>Page <span th:text="${page.number + 1}"></span> of <span th:text="${page.totalPages}"></span></span>
+        <a th:if="${page.hasNext()}" th:href="@{|/customers?page=${page.number+1}&size=${page.size}|}">Next</a>
+    </div>
+</section>
+</body>
+</html>

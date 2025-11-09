@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+<main class="login-container">
+    <h1>codexAppV1 Sign In</h1>
+    <form th:action="@{/login}" method="post">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+        <button type="submit">Login</button>
+    </form>
+    <p th:if="${param.error}">Invalid credentials</p>
+    <p th:if="${param.logout}">You have been logged out</p>
+    <p th:if="${param.expired}">Session expired, please login again</p>
+</main>
+</body>
+</html>

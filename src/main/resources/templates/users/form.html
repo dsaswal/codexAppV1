@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="fragments/layout :: layout">
+<body>
+<section>
+    <h1 th:text="${user.id} != null ? 'Edit user' : 'Create user'"></h1>
+    <form th:action="${user.id} != null ? @{'/users/' + ${user.id}} : @{/users}" method="post" th:object="${user}">
+        <div>
+            <label for="username">Username</label>
+            <input id="username" type="text" th:field="*{username}" required>
+            <div class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+        </div>
+        <div>
+            <label for="password">Password</label>
+            <input id="password" type="password" th:field="*{password}" th:attr="${user.id} != null ? 'placeholder=Leave blank to retain' : 'required'">
+            <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+        </div>
+        <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" th:field="*{email}" required>
+            <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+        </div>
+        <div>
+            <label><input type="checkbox" th:field="*{enabled}"> Enabled</label>
+        </div>
+        <div>
+            <label for="defaultPageSize">Default page size</label>
+            <input id="defaultPageSize" type="number" min="5" max="100" th:field="*{defaultPageSize}" required>
+        </div>
+        <div>
+            <label for="language">Language</label>
+            <input id="language" type="text" th:field="*{language}" required>
+        </div>
+        <div>
+            <label for="timezone">Timezone</label>
+            <input id="timezone" type="text" th:field="*{timezone}" required>
+        </div>
+        <div>
+            <label for="theme">Theme</label>
+            <select id="theme" th:field="*{theme}">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+            </select>
+        </div>
+        <div>
+            <label>Roles</label>
+            <select multiple th:field="*{roleIds}">
+                <option th:each="role : ${roles}" th:value="${role.id}" th:text="${role.name}"></option>
+            </select>
+        </div>
+        <div>
+            <label>Role profiles</label>
+            <select multiple th:field="*{roleProfileIds}">
+                <option th:each="profile : ${profiles}" th:value="${profile.id}" th:text="${profile.name}"></option>
+            </select>
+        </div>
+        <div>
+            <label>Direct permissions</label>
+            <select multiple th:field="*{permissionIds}">
+                <option th:each="permission : ${permissions}" th:value="${permission.id}" th:text="${permission.code}"></option>
+            </select>
+        </div>
+        <button type="submit">Save</button>
+        <a class="button secondary" th:href="@{/users}">Cancel</a>
+    </form>
+</section>
+</body>
+</html>

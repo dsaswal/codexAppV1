@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="fragments/layout :: layout">
+<body>
+<section>
+    <h1>Welcome to codexAppV1</h1>
+    <p>Use the navigation bar to manage customers, accounts, users, and security configuration.</p>
+    <div class="grid">
+        <article>
+            <h2>Customers</h2>
+            <p>Maintain customer demographic records and statuses.</p>
+            <a class="button" th:href="@{/customers}">Manage customers</a>
+        </article>
+        <article>
+            <h2>Accounts</h2>
+            <p>Track balances and types for customer accounts.</p>
+            <a class="button" th:href="@{/accounts}">Manage accounts</a>
+        </article>
+        <article>
+            <h2>Security</h2>
+            <p>Assign permissions through roles and profiles, audit activity, and issue API tokens.</p>
+            <a class="button" th:href="@{/roles}">Security console</a>
+        </article>
+    </div>
+</section>
+</body>
+</html>
